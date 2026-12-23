@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AhEThlB2Q51QMeF9c1Y5eoQvi1ReD93vtz+e3p6g1hw='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Set up Muse</title>
+<style>
+:root{--blue:#002fa7;--ink:#111114;--muted:#53545b;--line:#d2d3d9;--bg:#f7f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:16px/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button,a,summary{cursor:pointer}
+button{background:none;border:0;padding:0;text-align:left;font-weight:600}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button:disabled{cursor:wait;opacity:.57}
+[hidden],html[lang=en] .zh,html[lang=zh-HK] .en{display:none!important}
+.wrap{max-width:1152px;margin:auto;padding:0 42px}
+header,footer,.placement,.navline,.links{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{height:82px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.65px;font-weight:700}
+.brand svg,.arrow{flex-shrink:0}.lang{font-size:15px;color:var(--blue);padding:8px 0}
+main{display:grid;grid-template-columns:44% 56%;align-items:start;min-height:min(620px,75vh);padding:62px 0 66px}
+.intro{padding-right:54px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(62px,6.8vw,90px);line-height:.97;letter-spacing:-.068em;font-weight:600;max-width:450px}
+.zh{line-height:1.5;letter-spacing:.01em}h1 .zh{line-height:1.08;letter-spacing:-.055em;font-weight:700}
+.deck{font-size:19px;color:var(--muted);max-width:356px;margin-top:26px;line-height:1.42;letter-spacing:-.35px}
+figure{margin:42px 0 0;max-width:374px}
+figure svg{display:block;width:100%;overflow:visible}
+figcaption{margin-top:13px;display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);gap:12px;font-size:13px}
+#led{fill:var(--blue)}.connected #led{fill:white}
+#plug{transition:transform .28s ease}.connected #plug{transform:translateX(18px)}
+#trace{color:#fff;transition:opacity .2s}.connected #trace{color:#fff}
+#glass{fill:#15161a;transition:fill .3s ease}.connected #glass{fill:var(--blue)}
+.steps{border-top:1px solid var(--ink)}
+.stage{padding:23px 0 24px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:65px minmax(0,1fr);align-items:start}
+.num{color:#63646a;font-size:26px;font-weight:500;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.25}
+.active .num,.done .num{color:var(--blue)}
+h2{font-size:26px;letter-spacing:-.95px;line-height:1.25;font-weight:600}
+.stage:not(.active) h2{color:#575860;font-weight:500}
+.stage:not(.active) .body{display:none}
+.done .num{font-weight:bold}.stage.done h2{color:var(--ink)}
+.body{padding-top:12px;max-width:465px}
+p{margin-bottom:12px}p:last-child{margin-bottom:0}
+.primary{display:inline-flex;gap:30px;align-items:center;justify-content:space-between;font-size:16px;background:var(--blue);color:white;padding:15px 21px;margin:6px 0 0;min-height:54px}
+.primary:hover{background:#111114}.linkbtn{font-size:14px;color:var(--blue);padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.links{justify-content:flex-start;gap:22px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:14px;color:var(--muted);margin:13px 0 0}
+#msg{margin:2px 0 14px;padding:11px 15px;border-left:3px solid var(--blue);background:var(--bg);font-size:15px;overflow-wrap:anywhere}
+input{display:block;width:100%;background:var(--bg);border:1px solid #76787d;border-radius:0;min-height:50px;padding:12px 14px;margin:6px 0 12px}
+label{font-size:14px;font-weight:600}ol{margin:0 0 12px;padding-left:20px}li{padding:0 0 7px 3px}li::marker{color:var(--blue);font-weight:600}
+footer{border-top:1px solid var(--ink);padding:18px 0;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:44px}
+details{border-top:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:15px}
+summary{font-weight:600;color:var(--ink)}details p{margin-top:12px}
+@media(max-width:830px){.wrap{padding:0 24px}main{grid-template-columns:39% 61%;padding-top:40px}.intro{padding-right:26px}h1{font-size:60px}.stage{grid-template-columns:48px 1fr}h2,.num{font-size:23px}.deck{font-size:17px}.brand{font-size:17px}}
+@media(max-width:680px){header{height:64px}.wrap{padding:0 20px}main{display:block;padding:32px 0 40px}.intro{padding:0 0 26px}h1{font-size:54px;max-width:none}h1 br{display:none}.deck{max-width:none;margin:14px 0 0}figure{margin-top:25px;width:72%;max-width:298px}figcaption{font-size:12px;margin-top:8px}.stage{padding:18px 0;grid-template-columns:44px 1fr}h2,.num{font-size:22px}.primary{width:100%}.help{grid-template-columns:1fr;gap:0}footer{align-items:flex-start;gap:8px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header>
+<div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" fill="none" stroke="#002fa7" stroke-width="4" aria-hidden="true"><path d="M2 10V18M9 3V25M16 8V20M23 0V28M30 10V18"/></svg>Personal Wake</div>
+<button class="lang" id="lang" type="button"><span class="en" lang="zh-HK">廣東話</span><span class="zh" lang="en">English</span></button>
+</header>
+<main><section class="intro">
+<h1><span class="en">Set up <br>Muse</span><span class="zh">設定 Muse</span></h1>
+<p class="deck"><span class="en">Connect your board to your own Muse account. After setup, all you need is power and Wi-Fi.</span><span class="zh">將裝置連接到你嘅 Muse 帳戶。設定好之後，只需要電源同 Wi-Fi。</span></p>
+<figure>
+<svg viewBox="0 0 410 104" aria-hidden="true">
+<g id="plug" fill="#121317"><path d="M-18 50H35V55H-18Z"/><rect x="16" y="42" width="26" height="21" rx="4"/><rect x="41" y="46" width="14" height="13" fill="#fff" stroke="#121317" stroke-width="2"/></g>
+<rect x="73" y="2" width="334" height="97" rx="14" fill="#fff" stroke="#14151a" stroke-width="3"/>
+<rect id="glass" x="80" y="9" width="320" height="83" rx="8"/>
+<path fill="#111114" d="M100 99h19v4h-19zM135 99h13v4h-13zM160 99h13v4h-13z"/>
+<g stroke="currentColor" stroke-width="4" stroke-linecap="round" id="trace"><path d="M103 50v1M113 44v14M123 37v28M133 46v10M143 31v40M153 41v20M163 47v8M173 45v12M183 33v36M193 23v56M203 37v28M213 46v10M223 43v16M233 31v40M243 39v24M253 44v14M263 49v4M273 39v24M283 28v46M293 37v28M303 45v12M313 48v6M323 46v10M333 38v26M343 43v16M353 49v4"/></g>
+<circle id="led" cx="381" cy="27" r="5"/>
+</svg>
+<figcaption><span>Waveshare 3.49 V2</span><span>ESP32-S3</span></figcaption>
+</figure>
+</section>
+<section aria-label="Setup" class="steps">
+<section class="stage active" id="usb"><div class="num">01</div><div><h2><span class="en">Connect the board</span><span class="zh">連接裝置</span></h2>
+<div class="body">
+<p><span class="en">Plug it in with a USB data cable. In the device picker, select the ESP32 or USB JTAG/serial port and click <b>Connect</b>.</span><span class="zh">用 USB 數據線插入電腦。喺清單揀 ESP32 或 USB JTAG/serial 裝置，然後撳「連接」。</span></p>
+<button type="button" id="connect" class="primary"><span class="en">Connect board</span><span class="zh">連接裝置</span><svg class="arrow" width="21" height="20" viewBox="0 0 21 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M1 10H19M11 2L19 10L11 18"/></svg></button>
+<p class="note"><span class="en">Use desktop Chrome or Edge. Close other serial tools first.</span><span class="zh">請用電腦版 Chrome 或 Edge，先關閉其他使用 USB 串口嘅程式。</span></p>
+</div></div></section>
+<section class="stage" id="key"><div class="num">02</div><div><h2><span class="en">Add your Muse token</span><span class="zh">輸入你嘅 Muse 權杖</span></h2>
+<div class="body">
+<p><span class="en">Get a <a href="https://gadgets.muse.ai/settings/sdk-tokens" target="_blank" rel="noreferrer noopener">Gadget SDK token</a> from your own Muse account. Review the <a href="https://gadgets.muse.ai/sdk-terms" target="_blank" rel="noreferrer noopener">SDK terms</a> and paste the complete token below.</span><span class="zh">登入自己嘅 Muse 帳戶，取得 <a href="https://gadgets.muse.ai/settings/sdk-tokens" target="_blank" rel="noreferrer noopener">Gadget SDK 權杖</a>。睇完 <a href="https://gadgets.muse.ai/sdk-terms" target="_blank" rel="noreferrer noopener">SDK 條款</a>後，喺下面貼上完整權杖。</span></p>
+<label for="token">Gadget SDK token</label>
+<input id="token" type="password" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" placeholder="mgst_…" aria-describedby="privacy" disabled>
+<button type="button" id="send" class="primary"><span class="en">Send to board</span><span class="zh">傳送到裝置</span></button>
+<p class="note" id="privacy"><span class="en">This file sends the token only over USB and clears the field. The board stores it unencrypted. Use a trusted computer and board.</span><span class="zh">檔案只經 USB 傳送權杖，然後清空輸入欄。裝置會以未加密方式儲存權杖。請用可信嘅電腦同裝置。</span></p>
+<div class="links"><button type="button" class="linkbtn" id="flip"><span class="en">Flip screen 180°</span><span class="zh">反轉畫面 180°</span></button><button type="button" class="linkbtn" id="close"><span class="en">Disconnect</span><span class="zh">中斷連接</span></button></div>
+</div></div></section>
+<section class="stage" id="pair"><div class="num">03</div><div><h2><span class="en">Pair with your phone</span><span class="zh">用手機配對</span></h2>
+<div class="body">
+<ol>
+<li><span class="en">Open Muse on your phone. In <b>Settings → Devices → Developer mode</b>, turn on <b>Allow community devices</b>.</span><span class="zh">喺手機開啟 Muse，去 <b>Settings → Devices → Developer mode</b>，開啟 <b>Allow community devices</b>。</span></li>
+<li><span class="en">Turn on Bluetooth. Return to <b>Devices</b>, tap <b>+</b> and choose <b>MuseGadget-…</b>. Confirm on the board and join 2.4 GHz Wi‑Fi.</span><span class="zh">開啟藍牙，返去 <b>Devices</b>，撳 <b>+</b>，揀 <b>MuseGadget-…</b>。跟住裝置提示確認，再連接 2.4 GHz Wi-Fi。</span></li>
+<li><span class="en">On the board, open <b>Settings → Sound → Teach phrase</b>. Say the same phrase four times, once per prompt. Use <b>Test only</b> and then turn on <b>Wake word</b>.</span><span class="zh">喺裝置開啟 <b>Settings → Sound → Teach phrase</b>。跟提示講同一句四次，例如「喂 Muse，醒啦」。用 <b>Test only</b> 試吓，之後開啟 <b>Wake word</b>。</span></li></ol>
+<button class="primary" type="button" id="verify"><span class="en">Check setup</span><span class="zh">檢查設定</span></button>
+<p class="note"><span class="en">Select the same USB device again to check your progress.</span><span class="zh">再揀同一個 USB 裝置就可以睇進度。</span></p>
+</div></div></section>
+<p id="msg" role="status" aria-live="polite" hidden></p>
+</section></main>
+<footer><span><span class="en">Personal Wake 1.2 · Landscape</span><span class="zh">Personal Wake 1.2 · 橫向畫面</span></span>
+<span><span class="en">Your board connects directly to Muse over Wi-Fi.</span><span class="zh">裝置會經 Wi-Fi 直接連接 Muse。</span></span></footer>
+<div class="help">
+<details><summary><span class="en">USB or pairing help</span><span class="zh">USB 連接或配對問題</span></summary>
+<p><span class="en">Save this HTML file to your computer and open it in Chrome or Edge. Close any serial monitor or other setup tab. If the device is missing, try a different data cable. Open the file again after reconnecting.</span><span class="zh">將 HTML 檔案儲存喺電腦，再用 Chrome 或 Edge 開啟。關閉其他串口程式同設定分頁。搵唔到裝置就換條數據線，重新連接再開檔。</span></p>
+<p><span class="en">To flip the display, tap <b>Flip 180°</b> on the board. If pairing stalls, check your Bluetooth permission and 2.4 GHz network. Keep your credentials and pairing code private.</span><span class="zh">喺裝置撳 <b>Flip 180°</b> 可以反轉畫面。配對唔到就檢查藍牙權限同 2.4 GHz 網絡。唔好同人分享密碼、權杖或配對碼。</span></p></details>
+<details><summary><span class="en">Try a Cantonese wake phrase</span><span class="zh">試吓用廣東話喚醒 Muse</span></summary>
+<p><span class="en">Teach it to recognize <b lang="yue-Hant">喂 Muse，醒啦</b>. Say it on its own and pause. After the greeting, ask <b lang="yue-Hant">請用廣東話答我，而家幾點呀？</b> Wait for each reply to finish. Tap <b>End call</b> to hang up.</span><span class="zh">可以教佢認「<b>喂 Muse，醒啦</b>」。講完等一等，聽完問候先問「<b>請用廣東話答我，而家幾點呀？</b>」。等佢講完先再問。撳 <b>End call</b> 就可以收線。</span></p>
+<p><span class="en">Wake matching runs on the board. A match starts a call and sends live audio to Muse. Similar voices can trigger a call. Turn off <b>Wake word</b> in Sound to stop listening for the phrase.</span><span class="zh">裝置會喺本機辨認喚醒詞。聽到喚醒詞就會啟動通話，將即時音訊傳送到 Muse。相似嘅聲音都可能觸發。喺 Sound 關閉 <b>Wake word</b> 就會停止監聽喚醒詞。</span></p></details>
+</div>
+</div>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const token=$('token'), steps=['usb','key','pair'], serialAPI=navigator.serial;
+const messages={
+  browser:["Save this file and open it in desktop Chrome or Edge on the computer connected to your board.","請儲存檔案，再喺連接咗裝置嘅電腦用 Chrome 或 Edge 開啟。"],
+  choose:["Select the USB device in the browser window.","請喺瀏覽器視窗揀 USB 裝置。"],
+  cancelled:["No device was selected. You can try again.","未揀裝置，可以再試。"],
+  busy:["Could not open the USB port. Close other serial tools and setup tabs, then retry.","開唔到 USB 串口。請關閉其他串口程式同設定分頁再試。"],
+  finding:["Checking the board…","檢查緊裝置…"],
+  wrong:["This file needs the Waveshare 3.49 V2 with Personal Wake 1.2. Check the board and cable. No token was sent.","檔案只適用於裝咗 Personal Wake 1.2 嘅 Waveshare 3.49 V2。請檢查裝置同數據線。未有傳送權杖。"],
+  removed:["USB disconnected. Connect again to check the board.","USB 已中斷。請重新連接再檢查。"],
+  enter:["USB connected. Ready for your own token.","USB 已連接，可以輸入你自己嘅權杖。"],
+  invalid:["Paste the complete 48-character Gadget SDK token beginning with mgst_.","請貼上以 mgst_ 開頭嘅完整 48 字元 Gadget SDK 權杖。"],
+  sending:["Sending over USB. Leave the cable connected.","經 USB 傳送緊。請勿拔線。"],
+  stored:["The board saved your token and will restart. Continue on your phone.","權杖已儲存，裝置會重新啟動。請繼續喺手機配對。"],
+  already:["A token is already on this board. If it belongs to you, finish pairing on your phone. Otherwise ask the previous owner to clear the board first.","裝置已有權杖。如果係你嘅，可以用手機繼續配對。否則先請上手清除資料。"],
+  linked:["Already paired. No token was changed. If this is your board, go to Sound and teach your phrase. If it belongs to someone else, stop here.","裝置已配對。權杖冇改動。如果係你嘅裝置，請去 Sound 設定喚醒詞。如果係其他人嘅裝置，請停止設定。"],
+  armed:["Paired. A phrase is saved and Wake word is on. Say your phrase, pause, then wait for the greeting.","已配對同儲存喚醒詞，Wake word 已開啟。講出喚醒詞後稍等，聽完問候再問。"],
+  inactive:["Paired. A phrase is saved. Test it in Sound, then turn on Wake word.","已配對同儲存喚醒詞。喺 Sound 測試之後，請開啟 Wake word。"],
+  blocked:["Earlier setup data is still present. This page will not replace it. Ask the owner to clear the board.","裝置仲有舊嘅設定資料。呢個網頁唔會覆蓋舊資料，請先由擁有人清除資料。"],
+  lost:["The save could not be confirmed. Wait for the board to start, then reconnect to check before sending again.","未能確認已儲存。等裝置啟動後再連接檢查，唔好重複傳送。"],
+  failure:["The board did not accept the token. Check the complete token in your Muse account and retry.","裝置未能儲存權杖。請核對 Muse 帳戶嘅完整權杖再試。"],
+  flip:["Screen flipped. This direction is saved on the board.","已反轉畫面，方向已經儲存。"],
+  wait:["The board is busy. Wait for the setup screen and try again.","裝置忙碌中。等設定畫面出現再試。"],
+  off:["USB disconnected. The board can be connected again.","USB 已中斷，可以重新連接。"]
+};
+let zh=false,stage=0,busy=false,last='',link=null;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function message(k){
+  last=k;
+  const body=$(steps[stage]).querySelector('.body');
+  if($('msg').parentElement!==body)body.prepend($('msg'));
+  if(stage===2){
+    const paired=['armed','inactive','linked'].includes(k);
+    const list=$('pair').querySelector('ol');
+    list.hidden=k==='armed';
+    list.children[0].hidden=paired;list.children[1].hidden=paired;
+  }
+  $('msg').hidden=!k;$('msg').textContent=k?messages[k][Number(zh)]:'';
+}
+function language(){
+  document.documentElement.lang=zh?'zh-HK':'en';
+  document.title=zh?'設定 Muse':'Set up Muse';message(last);
+}
+$('lang').onclick=()=>{zh=!zh;language()};
+function refresh(){
+  for(const id of ['connect','verify','send','flip','close'])$(id).disabled=busy;
+  token.disabled=busy||stage!==1||!link;
+  $('send').disabled=token.disabled;
+  document.body.classList.toggle('connected',stage!==0);
+  steps.forEach((id,i)=>{
+    $(id).classList.toggle('active',i===stage);
+    $(id).classList.toggle('done',i<stage);
+    if(i===stage)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current');
+  });
+}
+function go(n,k){
+  token.value='';stage=n;message(k);refresh();
+}
+function fail(name){const e=new Error();e.codeName=name;throw e}
+function rejectPending(io){
+  if(io.pending){const p=io.pending;io.pending=null;clearTimeout(p.timer);p.reject(new Error())}
+}
+async function closeLink(){
+  const io=link;link=null;token.value='';
+  if(!io)return;
+  io.ending=true;rejectPending(io);
+  try{if(io.reader)await io.reader.cancel()}catch{}
+  try{if(io.loop)await io.loop}catch{}
+  try{if(io.port.readable||io.port.writable)await io.port.close()}catch{}
+}
+async function read(io){
+  const decoder=new TextDecoder();let part='';
+  try{
+    while(!io.ending){
+      const {value,done}=await io.reader.read();
+      if(done)break;
+      part+=decoder.decode(value,{stream:true});
+      let end;
+      while((end=part.indexOf('\n'))!==-1){
+        const line=part.slice(0,end).replace(/\x1b\[[0-9;]*m/g,'').trim();part=part.slice(end+1);
+        const wait=io.pending;
+        if(wait&&line.startsWith(wait.prefix)){
+          io.pending=null;clearTimeout(wait.timer);wait.resolve(line.slice(wait.prefix.length).trim());
+        }
+      }
+      if(part.length>2048)part='';
+    }
+  }catch{}finally{
+    try{io.reader.releaseLock()}catch{}
+    rejectPending(io);io.lost=true;
+    if(io===link&&!io.ending&&!busy){
+      go(0,'removed');void closeLink();
+    }
+  }
+}
+async function exchange(cmd,prefix,delay=2500){
+  const io=link;
+  if(!io||io.lost||io.pending||!io.port.writable)fail('removed');
+  const writer=io.port.writable.getWriter();
+  const bytes=new TextEncoder().encode('>'+cmd+'\n');
+  let response;
+  try{
+    response=new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>rejectPending(io),delay);
+      io.pending={prefix,timer,resolve,reject};
+    });
+    const [reply]=await Promise.all([response,writer.write(bytes)]);
+    return reply;
+  }finally{
+    bytes.fill(0);rejectPending(io);
+    try{writer.releaseLock()}catch{}
+  }
+}
+async function info(count=1){
+  for(let n=0;n<count;n++){
+    if(!link||link.lost)fail('removed');
+    let data;
+    try{data=JSON.parse(await exchange('setup.info','@setup.info ',2100))}
+    catch{if(n+1<count){await pause(240);continue}fail('wrong')}
+    if(!data||data.build!=='lcd349-wide-1.2'||data.width!==640||data.height!==172||
+      !['paired','token','enabled','profile','flipped'].every(k=>typeof data[k]==='boolean'))fail('wrong');
+    return data;
+  }
+  fail('wrong');
+}
+async function route(d){
+  if(!d.paired&&!d.token&&!d.profile&&!d.enabled)return true;
+  await closeLink();
+  if(d.paired)go(2,d.profile?(d.enabled?'armed':'inactive'):'linked');
+  else if(d.token)go(2,'already');
+  else go(0,'blocked');
+  return false;
+}
+async function connect(){
+  if(busy)return;
+  if(!serialAPI||!isSecureContext){message('browser');return}
+  busy=true;refresh();message('choose');
+  try{
+    const port=await serialAPI.requestPort({filters:[{usbVendorId:0x303a,usbProductId:0x1001}]});
+    const id=port.getInfo();
+    if(id.usbVendorId!==0x303a||id.usbProductId!==0x1001)fail('wrong');
+    message('finding');
+    await port.open({baudRate:115200,bufferSize:8192});
+    const io={port,reader:null,ending:false,lost:false,pending:null};link=io;
+    try{await port.setSignals({dataTerminalReady:false,requestToSend:false})}catch{}
+    io.reader=port.readable.getReader();io.loop=read(io);
+    if(await route(await info(4)))go(1,'enter');
+  }catch(e){
+    await closeLink();
+    go(0,e.codeName||(e.name==='NotFoundError'?'cancelled':'busy'));
+  }finally{busy=false;refresh();if(stage===1)token.focus()}
+}
+async function send(){
+  if(!link||busy||stage!==1)return;
+  let secret=token.value.trim();
+  token.value='';
+  if(!/^mgst_[a-zA-Z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(secret)){
+    message('invalid');token.focus();return;
+  }
+  busy=true;refresh();message('sending');let wrote=false;
+  try{
+    if(!await route(await info()))return;
+    wrote=true;
+    const answer=await exchange('sdk_token='+secret,'@sdk_token ',7000);
+    if(answer!=='ok'){message('failure');return}
+    await closeLink();go(2,'stored');
+  }catch(e){
+    await closeLink();go(0,wrote?'lost':e.codeName||'removed');
+  }finally{secret='';busy=false;refresh()}
+}
+async function flip(){
+  if(!link||busy||stage!==1)return;
+  busy=true;refresh();
+  try{
+    const d=await info();
+    if(!await route(d))return;
+    if(await exchange('setup.flip='+(d.flipped?'0':'2'),'@setup.flip ')!=='queued'){message('wait');return}
+    for(let i=0;i<7;i++){await pause(200);if((await info()).flipped!==d.flipped){message('flip');return}}
+    message('wait');
+  }catch{await closeLink();go(0,'removed')}finally{busy=false;refresh()}
+}
+$('connect').onclick=connect;$('verify').onclick=connect;$('send').onclick=send;$('flip').onclick=flip;
+$('close').onclick=async()=>{if(!busy){busy=true;refresh();await closeLink();busy=false;go(0,'off')}};
+token.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();void send()}};
+window.addEventListener('pagehide',()=>{token.value='';void closeLink()});
+window.addEventListener('pageshow',e=>{if(e.persisted)go(0,'')});
+token.value='';refresh();
+if(!serialAPI||!isSecureContext)message('browser');
+})();
+</script>
+</body></html>
